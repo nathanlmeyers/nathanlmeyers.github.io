@@ -10,7 +10,6 @@ Data scientist at [Allouve](https://www.allouve.com/).
 - [NYE Map](https://nathanlmeyers.github.io/bay-nye-events-2026/) · New Year's Eve parties in SF and Oakland, with prices · [source](https://github.com/nathanlmeyers/bay-nye-events-2026)
 - [DockTracker](https://dock-tracker.nathanlmeyers.workers.dev/) · Track your bikeshare docks, globally.
 - [Spotify Menu Bar](https://github.com/nathanlmeyers/spotify-mac-exploratory-menubar) · macOS menu bar app for curating playlists as you listen
-- [Approximate Grid](https://approximategrid.com) · Daily word puzzle scored by embeddings
 - [Photowall](https://charmera-wall.fly.dev/) · [source](https://github.com/nathanlmeyers/photowall)
 - [One Time, No Kissing](https://onetimenokissing.com/) · Website for my dad's book
 
