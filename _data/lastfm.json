@@ -117,80 +117,80 @@
         "artist": "Dominic Fike",
         "url": "https://www.last.fm/music/Dominic+Fike/_/Pangea",
         "playcount": 116,
-        "youtube": "https://www.youtube.com/results?search_query=Dominic+Fike+Pangea",
-        "youtube_direct": false
+        "youtube": "https://www.youtube.com/watch?v=q6bZfFQH-OI",
+        "youtube_direct": true
       },
       {
         "name": "Wallflower",
         "artist": "Dominic Fike",
         "url": "https://www.last.fm/music/Dominic+Fike/_/Wallflower",
         "playcount": 103,
-        "youtube": "https://www.youtube.com/results?search_query=Dominic+Fike+Wallflower",
-        "youtube_direct": false
+        "youtube": "https://www.youtube.com/watch?v=b1jjURWPLy4",
+        "youtube_direct": true
       },
       {
         "name": "Galvarino",
         "artist": "Ciarán",
         "url": "https://www.last.fm/music/Ciar%C3%A1n/_/Galvarino",
         "playcount": 99,
-        "youtube": "https://www.youtube.com/results?search_query=Ciar%C3%A1n+Galvarino",
-        "youtube_direct": false
+        "youtube": "https://www.youtube.com/watch?v=SJttKE1-Ocw",
+        "youtube_direct": true
       },
       {
         "name": "Pardon My French",
         "artist": "glaive",
         "url": "https://www.last.fm/music/glaive/_/Pardon+My+French",
         "playcount": 95,
-        "youtube": "https://www.youtube.com/results?search_query=glaive+Pardon+My+French",
-        "youtube_direct": false
+        "youtube": "https://www.youtube.com/watch?v=DpSHUXJqgOE",
+        "youtube_direct": true
       },
       {
         "name": "LILY WAS A CAVALIER",
         "artist": "Dominic Fike",
         "url": "https://www.last.fm/music/Dominic+Fike/_/LILY+WAS+A+CAVALIER",
         "playcount": 93,
-        "youtube": "https://www.youtube.com/results?search_query=Dominic+Fike+LILY+WAS+A+CAVALIER",
-        "youtube_direct": false
+        "youtube": "https://www.youtube.com/watch?v=0CInE6FqRM8",
+        "youtube_direct": true
       },
       {
         "name": "CASTING CALL",
         "artist": "Dominic Fike",
         "url": "https://www.last.fm/music/Dominic+Fike/_/CASTING+CALL",
         "playcount": 85,
-        "youtube": "https://www.youtube.com/results?search_query=Dominic+Fike+CASTING+CALL",
-        "youtube_direct": false
+        "youtube": "https://www.youtube.com/watch?v=C5L5k_n44jY",
+        "youtube_direct": true
       },
       {
         "name": "Squeeze",
         "artist": "Dominic Fike",
         "url": "https://www.last.fm/music/Dominic+Fike/_/Squeeze",
         "playcount": 84,
-        "youtube": "https://www.youtube.com/results?search_query=Dominic+Fike+Squeeze",
-        "youtube_direct": false
+        "youtube": "https://www.youtube.com/watch?v=ddt28NTtEN8",
+        "youtube_direct": true
       },
       {
         "name": "Good grief",
         "artist": "Quadeca",
         "url": "https://www.last.fm/music/Quadeca/_/Good+grief",
         "playcount": 77,
-        "youtube": "https://www.youtube.com/results?search_query=Quadeca+Good+grief",
-        "youtube_direct": false
+        "youtube": "https://www.youtube.com/watch?v=GnQ2rjf-ye8",
+        "youtube_direct": true
       },
       {
         "name": "warhorse",
         "artist": "2hollis",
         "url": "https://www.last.fm/music/2hollis/_/warhorse",
         "playcount": 75,
-        "youtube": "https://www.youtube.com/results?search_query=2hollis+warhorse",
-        "youtube_direct": false
+        "youtube": "https://www.youtube.com/watch?v=BThCK0HF1Dw",
+        "youtube_direct": true
       },
       {
         "name": "White Keys",
         "artist": "Dominic Fike",
         "url": "https://www.last.fm/music/Dominic+Fike/_/White+Keys",
         "playcount": 71,
-        "youtube": "https://www.youtube.com/results?search_query=Dominic+Fike+White+Keys",
-        "youtube_direct": false
+        "youtube": "https://www.youtube.com/watch?v=9uQH2snq0EE",
+        "youtube_direct": true
       }
     ]
   }
