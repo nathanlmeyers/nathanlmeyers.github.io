@@ -8,6 +8,8 @@
     <meta name="description" content="{{ site.description | default: site.github.project_tagline }}">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <script>
+      // Side panels start closed only when scripts can open them again.
+      document.documentElement.classList.add('js');
       // Apply a saved theme before first paint so the page never flashes the wrong one.
       try {
         var saved = localStorage.getItem('theme');
@@ -27,14 +29,24 @@
         <a href="https://www.linkedin.com/in/{{ site.author.linkedin_username }}">linkedin</a>
         <button type="button" id="theme-toggle" hidden></button>
       </nav>
-      <div class="rule" aria-hidden="true">================================================================================================================================</div>
+      <div class="header-more">
+        <button type="button" class="toggle" id="more-stats" aria-controls="stats" aria-expanded="false" hidden>more stats</button>
+      </div>
+      <div class="rule" aria-hidden="true">================================================================================================================================================================================================================================================</div>
     </header>
 
-    <main id="content">
-      {{ content }}
+    <div class="page">
+      <main id="content">
+        {{ content }}
 
-      {% include lastfm.html %}
-    </main>
+        {% include lastfm_top.html %}
+      </main>
+
+      <aside id="stats" aria-label="More stats">
+        {% include numbers.html %}
+        {% include lastfm_lists.html %}
+      </aside>
+    </div>
 
     <script>
       (function () {
@@ -64,5 +76,6 @@
         label();
       })();
     </script>
+    <script src="{{ '/assets/js/more.js?v=' | append: site.github.build_revision | relative_url }}"></script>
   </body>
 </html>
