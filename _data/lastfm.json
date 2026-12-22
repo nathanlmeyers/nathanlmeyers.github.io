@@ -1,0 +1,30 @@
+{
+  "updated": "2026-12-22",
+  "artists": [
+    {
+      "name": "Aries",
+      "url": "https://www.last.fm/music/Aries",
+      "plays": "5,214"
+    },
+    {
+      "name": "Dominic Fike",
+      "url": "https://www.last.fm/music/Dominic+Fike",
+      "plays": "3,967"
+    },
+    {
+      "name": "Juice WRLD",
+      "url": "https://www.last.fm/music/Juice+WRLD",
+      "plays": "3,492"
+    },
+    {
+      "name": "Trippie Redd",
+      "url": "https://www.last.fm/music/Trippie+Redd",
+      "plays": "3,326"
+    },
+    {
+      "name": "Kid Cudi",
+      "url": "https://www.last.fm/music/Kid+Cudi",
+      "plays": "3,284"
+    }
+  ]
+}

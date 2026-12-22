@@ -249,39 +249,13 @@ ul li:not(:last-child)::after {
   content: "|\A|\A|\A|\A|\A|\A|\A|" / "";
 }
 
-/* Spotify embed */
-.spotify-embed {
-  margin-top: 0.75rem;
+/* Last.fm uses the same tree listing and theme as the rest of the page. */
+.listening-artists {
+  margin-top: 0.5rem;
 }
 
-.spotify-embed iframe {
-  display: block;
-  max-width: 100%;
-  border: 0;
-  border-radius: 12px;
-}
-
-/* Screen reader utility */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  border: 0;
-}
-
-.sr-only-focusable:focus {
-  position: static;
-  width: auto;
-  height: auto;
-  margin: 0;
-  overflow: visible;
-  clip: auto;
-  padding: 0.5rem 1rem;
-  background: var(--text);
-  color: var(--bg);
-  z-index: 100;
+.listening-updated {
+  padding-left: 4ch;
+  margin-top: 0.5rem;
+  font-size: 11px;
 }
