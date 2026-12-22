@@ -1,11 +1,13 @@
 title: Nate Meyers
 description: "Senior Data Scientist | Applied Mathematics | Problem Solver"
 
-exclude:
-  - scripts
-
 author:
   name: 'Nate Meyers'
   email: nathanlmeyers@gmail.com
   github_username: nathanlmeyers
   linkedin_username: natemeyers7
+
+exclude:
+  - scripts
+  - Gemfile
+  - Gemfile.lock

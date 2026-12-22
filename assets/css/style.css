@@ -249,13 +249,48 @@ ul li:not(:last-child)::after {
   content: "|\A|\A|\A|\A|\A|\A|\A|" / "";
 }
 
-/* Last.fm uses the same tree listing and theme as the rest of the page. */
-.listening-artists {
-  margin-top: 0.5rem;
+/* Last.fm rankings share the site's typography and theme. */
+.lastfm-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 2.5rem;
 }
 
-.listening-updated {
-  padding-left: 4ch;
-  margin-top: 0.5rem;
-  font-size: 11px;
+.lastfm ol {
+  list-style: none;
+  counter-reset: rank;
+}
+
+.lastfm li {
+  counter-increment: rank;
+  display: flex;
+  gap: 0.6rem;
+}
+
+.lastfm li::before {
+  content: counter(rank);
+  min-width: 1.2em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.lastfm li > a,
+.lastfm li > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.lastfm .artist {
+  margin-left: 0.35rem;
+}
+
+.lastfm .plays {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 600px) {
+  .lastfm-grid {
+    grid-template-columns: 1fr;
+  }
 }

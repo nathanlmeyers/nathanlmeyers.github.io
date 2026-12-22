@@ -33,14 +33,7 @@
     <main id="content">
       {{ content }}
 
-      <h2>Listening</h2>
-      <p>Top artists, all time · <a href="https://www.last.fm/user/natedogg7768">last.fm</a></p>
-      <ul class="listening-artists">
-        {% for artist in site.data.lastfm.artists %}
-        <li><a href="{{ artist.url | escape }}">{{ artist.name | escape }}</a> · {{ artist.plays | escape }} plays</li>
-        {% endfor %}
-      </ul>
-      <p class="listening-updated">Updated {{ site.data.lastfm.updated | date: "%b %Y" }}</p>
+      {% include lastfm.html %}
     </main>
 
     <script>

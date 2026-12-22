@@ -1,0 +1,60 @@
+name: Update Last.fm data
+
+on:
+  schedule:
+    - cron: "17 9 * * 1" # recent (3-month) lists: every Monday
+    - cron: "47 9 1 1,7 *" # all-time artists: January 1 and July 1
+  workflow_dispatch:
+    inputs:
+      sections:
+        description: Which lists to refresh
+        type: choice
+        options: [all, recent, overall]
+        default: all
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: lastfm
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Fetch from Last.fm
+        env:
+          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          SCHEDULE: ${{ github.event.schedule }}
+          INPUT_SECTIONS: ${{ inputs.sections }}
+        run: |
+          case "$SCHEDULE" in
+            "47 9 1 1,7 *") sections=overall ;;
+            "") sections="${INPUT_SECTIONS:-all}" ;;
+            *) sections=recent ;;
+          esac
+          python3 scripts/update_lastfm.py --sections "$sections"
+
+      - name: Commit if changed
+        run: |
+          git add _data/lastfm.json
+          if git diff --cached --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update Last.fm data"
+          git pull --rebase
+          git push
+
+      # GITHUB_TOKEN commits do not automatically trigger branch-based Pages builds.
+      - name: Rebuild GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
