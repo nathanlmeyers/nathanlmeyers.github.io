@@ -1,0 +1,36 @@
+{% comment %}
+  The three number ones, shown in the main column until "more stats" is pressed;
+  the full lists in lastfm_lists.html then take over in the side column.
+{% endcomment %}
+{% assign lastfm = site.data.lastfm %}
+{% if lastfm %}
+{% assign artist_recent = lastfm.top_artists_3month.items | first %}
+{% assign artist_overall = lastfm.top_artists_overall.items | first %}
+{% assign track_recent = lastfm.top_tracks_3month.items | first %}
+<section class="favorites">
+  <h2>music</h2>
+  <dl>
+    {% if track_recent %}
+    <div>
+      <dt>top song, last 3 months</dt>
+      <dd>
+        <a href="{{ track_recent.youtube | escape }}">{{ track_recent.name | escape }}</a>
+        <span class="artist">{{ track_recent.artist | escape }}</span>
+      </dd>
+    </div>
+    {% endif %}
+    {% if artist_recent %}
+    <div>
+      <dt>top artist, last 3 months</dt>
+      <dd><a href="{{ artist_recent.url | escape }}">{{ artist_recent.name | escape }}</a></dd>
+    </div>
+    {% endif %}
+    {% if artist_overall %}
+    <div>
+      <dt>top artist, all time</dt>
+      <dd><a href="{{ artist_overall.url | escape }}">{{ artist_overall.name | escape }}</a></dd>
+    </div>
+    {% endif %}
+  </dl>
+</section>
+{% endif %}

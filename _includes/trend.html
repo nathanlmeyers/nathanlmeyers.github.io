@@ -1,0 +1,2 @@
+{% comment %} Arrow for a rent that moved against the previous month. {% endcomment %}
+{% if include.rent.trend == "up" %}<span class="trend" role="img" aria-label="up from the previous month" title="up from ${{ include.rent.previous }} a month earlier">&uarr;</span>{% elsif include.rent.trend == "down" %}<span class="trend" role="img" aria-label="down from the previous month" title="down from ${{ include.rent.previous }} a month earlier">&darr;</span>{% endif %}

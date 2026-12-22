@@ -77,12 +77,45 @@ a, button, input, select, textarea, [role="button"] {
   outline-offset: 2px;
 }
 
+/* Lets display rules below (flex, grid) coexist with the hidden attribute. */
+[hidden] {
+  display: none !important;
+}
+
 /* Layout: an 80-column text file */
 header,
-main {
+.page {
   max-width: calc(80ch + 3rem);
   margin: 0 auto;
   padding: 0 1.5rem;
+}
+
+/* With the side column open the page widens to two columns, which carries the
+   main column to the left. Below that width the panels stack under it. */
+@media (min-width: 1000px) {
+  header,
+  .page {
+    transition: max-width 0.25s ease;
+  }
+
+  .two-col header,
+  .two-col .page {
+    max-width: calc(80ch + 6ch + 56ch + 3rem);
+  }
+
+  .two-col .page {
+    display: grid;
+    grid-template-columns: minmax(0, 80fr) minmax(0, 56fr);
+    column-gap: 6ch;
+    align-items: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header,
+  .page {
+    transition: none;
+  }
 }
 
 /* ASCII rules: a long run of characters, clipped to the column */
@@ -122,8 +155,14 @@ header nav {
   gap: 1ch;
 }
 
+.header-more {
+  flex-basis: 100%;
+  text-align: right;
+}
+
 header nav a,
-header nav button {
+header nav button,
+.toggle {
   font: inherit;
   color: var(--text-muted);
   background: none;
@@ -132,13 +171,15 @@ header nav button {
 }
 
 header nav a::before,
-header nav button::before {
+header nav button::before,
+.toggle::before {
   content: "[";
   color: var(--text-faint);
 }
 
 header nav a::after,
-header nav button::after {
+header nav button::after,
+.toggle::after {
   content: "]";
   color: var(--text-faint);
 }
@@ -155,7 +196,9 @@ a {
 a:hover,
 a:focus-visible,
 header nav button:hover,
-header nav button:focus-visible {
+header nav button:focus-visible,
+.toggle:hover,
+.toggle:focus-visible {
   background: var(--accent);
   color: var(--accent-ink);
   text-decoration: none;
@@ -169,7 +212,11 @@ header nav a:focus-visible::after,
 header nav button:hover::before,
 header nav button:hover::after,
 header nav button:focus-visible::before,
-header nav button:focus-visible::after {
+header nav button:focus-visible::after,
+.toggle:hover::before,
+.toggle:hover::after,
+.toggle:focus-visible::before,
+.toggle:focus-visible::after {
   color: inherit;
 }
 
@@ -179,11 +226,39 @@ main {
   padding-bottom: 5rem;
 }
 
-main > p:first-child {
-  color: var(--text-muted);
+/* Side column: "more stats" opens it and "less stats" closes it. While open, the music
+   section in the main column hands over to the full lists there. Without
+   scripts nothing is hidden and the column simply follows the main one. */
+aside {
+  padding-bottom: 5rem;
 }
 
-/* Section labels read as directories: "projects/" */
+aside:focus {
+  outline: none;
+}
+
+.js body:not(.two-col) aside,
+.js .two-col .favorites,
+.js .lastfm ol:not(.expanded) .extra {
+  display: none;
+}
+
+/* Stacked layout: the column follows without main's long tail. */
+.two-col main {
+  padding-bottom: 0;
+}
+
+@media (min-width: 1000px) {
+  .two-col aside {
+    padding-top: 1.25rem;
+  }
+
+  .two-col aside > :first-child h2 {
+    margin-top: 0;
+  }
+}
+
+/* Section labels */
 h2 {
   font-size: 1rem;
   font-weight: 600;
@@ -191,19 +266,18 @@ h2 {
   margin-top: 2.25rem;
 }
 
-h2::after {
-  content: "/";
-  color: var(--text-faint);
-}
-
 /* Text outside links (taglines, years, separators) reads faint */
 main p,
-main li {
+main li,
+aside p,
+aside li {
   color: var(--text-muted);
 }
 
 main p a,
-main li a {
+main li a,
+aside p a,
+aside li a {
   color: var(--text);
 }
 
@@ -249,13 +323,41 @@ ul li:not(:last-child)::after {
   content: "|\A|\A|\A|\A|\A|\A|\A|" / "";
 }
 
-/* Last.fm rankings share the site's typography and theme. */
-.lastfm-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 0 2.5rem;
+/* The three number ones: a small label over a large name. */
+.favorites dl > div {
+  margin-top: 0.75rem;
 }
 
+.favorites dt,
+.lastfm h3,
+.tile-label,
+.tile-note {
+  font-size: inherit;
+  font-weight: 400;
+  color: var(--text-faint);
+}
+
+.lastfm h3 {
+  margin-top: 0.75rem;
+}
+
+.favorites dd {
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.favorites dd a {
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.favorites .artist {
+  margin-left: 1ch;
+}
+
+/* Last.fm top-ten lists in the side column. */
 .lastfm ol {
   list-style: none;
   counter-reset: rank;
@@ -264,14 +366,22 @@ ul li:not(:last-child)::after {
 .lastfm li {
   counter-increment: rank;
   display: flex;
-  gap: 0.6rem;
+  align-items: baseline;
+  gap: 1ch;
 }
 
 .lastfm li::before {
   content: counter(rank);
-  min-width: 1.2em;
+  flex: none;
+  width: 2ch;
   text-align: right;
-  font-variant-numeric: tabular-nums;
+  color: var(--text-faint);
+}
+
+/* Number one gets a larger name; its rank, artist and count stay body size. */
+.lastfm li:first-child a {
+  font-size: 1.3rem;
+  font-weight: 600;
 }
 
 .lastfm li > a,
@@ -281,16 +391,54 @@ ul li:not(:last-child)::after {
 }
 
 .lastfm .artist {
-  margin-left: 0.35rem;
+  margin-left: 1ch;
 }
 
 .lastfm .plays {
   margin-left: auto;
-  font-variant-numeric: tabular-nums;
+  color: var(--text-faint);
 }
 
-@media (max-width: 600px) {
-  .lastfm-grid {
+.list-more {
+  margin-left: 3ch;
+}
+
+/* Dashboard tiles */
+.tiles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1ch;
+  margin-top: 0.5rem;
+}
+
+.tile {
+  border: 1px dashed var(--rule);
+  padding: 0.6rem 1.5ch 0.7rem;
+}
+
+.tile-note {
+  overflow-wrap: anywhere;
+}
+
+.tile-wide {
+  grid-column: 1 / -1;
+}
+
+.tile .tile-value,
+.tile .tile-value a {
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.tile .trend {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+@media (max-width: 480px) {
+  .tiles {
     grid-template-columns: 1fr;
   }
 }

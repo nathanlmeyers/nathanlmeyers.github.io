@@ -1,0 +1,45 @@
+{% comment %}
+  Dashboard tiles. Rents and records come from _data/dashboard.json; the train
+  tile is filled in by assets/js/more.js from assets/data/bart.json.
+{% endcomment %}
+{% assign numbers = site.data.dashboard %}
+<section class="numbers">
+  <h2>numbers</h2>
+  <div class="tiles">
+    {% if numbers.rent_oakland %}
+    <div class="tile">
+      <p class="tile-label">oakland 1-bed median rent</p>
+      <p class="tile-value">
+        <a href="https://nathanlmeyers.github.io/oakland-rent/">{{ numbers.rent_oakland.display }}</a>
+        {% include trend.html rent=numbers.rent_oakland %}
+      </p>
+    </div>
+    {% endif %}
+    {% if numbers.rent_sf %}
+    <div class="tile">
+      <p class="tile-label">san francisco 1-bed median rent</p>
+      <p class="tile-value">
+        <a href="https://www.transparentrent.com/">{{ numbers.rent_sf.display }}</a>
+        {% include trend.html rent=numbers.rent_sf %}
+      </p>
+    </div>
+    {% endif %}
+    <div class="tile tile-wide" id="bart" data-src="{{ '/assets/data/bart.json' | relative_url }}">
+      <p class="tile-label">next train, 19th st bart to civic center</p>
+      <p class="tile-value" id="bart-time">--:--</p>
+      <p class="tile-note" id="bart-note">needs javascript</p>
+    </div>
+    {% if numbers.celtics %}
+    <div class="tile">
+      <p class="tile-label">celtics</p>
+      <p class="tile-value">{{ numbers.celtics.record }}</p>
+    </div>
+    {% endif %}
+    {% if numbers.steelers %}
+    <div class="tile">
+      <p class="tile-label">steelers</p>
+      <p class="tile-value">{{ numbers.steelers.record }}</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
