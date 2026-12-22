@@ -1,11 +1,10 @@
 {% assign lastfm = site.data.lastfm %}
 {% if lastfm %}
 <section class="lastfm">
-  <h2>Most played</h2>
   <div class="lastfm-grid">
     {% if lastfm.top_artists_3month %}
     <div>
-      <h3>Top artists, last 3 months</h3>
+      <h2>Top artists · 3 months</h2>
       <ol>
         {% for artist in lastfm.top_artists_3month.items %}
         <li>
@@ -18,7 +17,7 @@
     {% endif %}
     {% if lastfm.top_artists_overall %}
     <div>
-      <h3>Top artists, all time</h3>
+      <h2>Top artists · all time</h2>
       <ol>
         {% for artist in lastfm.top_artists_overall.items %}
         <li>
@@ -31,7 +30,7 @@
     {% endif %}
   </div>
   {% if lastfm.top_tracks_3month %}
-  <h3>Top songs, last 3 months</h3>
+  <h2>Top songs · 3 months</h2>
   <ol>
     {% for track in lastfm.top_tracks_3month.items %}
     <li>
@@ -44,8 +43,5 @@
     {% endfor %}
   </ol>
   {% endif %}
-  <p class="lastfm-source">
-    Play counts from <a href="https://www.last.fm/user/natedogg7768">Last.fm</a>. Songs link to YouTube.
-  </p>
 </section>
 {% endif %}
