@@ -132,6 +132,46 @@ ul li {
   margin-bottom: 0.5rem;
 }
 
+// Last.fm lists
+.lastfm-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 2.5rem;
+}
+
+.lastfm ol {
+  list-style: none;
+  counter-reset: rank;
+}
+
+.lastfm li {
+  counter-increment: rank;
+  display: flex;
+  gap: 0.6rem;
+}
+
+.lastfm li::before {
+  content: counter(rank);
+  min-width: 1.2em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.lastfm .artist {
+  margin-left: 0.35rem;
+}
+
+.lastfm .plays {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 480px) {
+  .lastfm-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 // Spotify embed
 .spotify-embed {
   margin-top: 3rem;

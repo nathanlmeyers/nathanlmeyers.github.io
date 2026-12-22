@@ -1,0 +1,47 @@
+{% assign lastfm = site.data.lastfm %}
+{% if lastfm %}
+<section class="lastfm">
+  <div class="lastfm-grid">
+    {% if lastfm.top_artists_3month %}
+    <div>
+      <h2>Top artists · 3 months</h2>
+      <ol>
+        {% for artist in lastfm.top_artists_3month.items %}
+        <li>
+          <a href="{{ artist.url | escape }}">{{ artist.name | escape }}</a>
+          <span class="plays">{{ artist.playcount }}</span>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+    {% endif %}
+    {% if lastfm.top_artists_overall %}
+    <div>
+      <h2>Top artists · all time</h2>
+      <ol>
+        {% for artist in lastfm.top_artists_overall.items %}
+        <li>
+          <a href="{{ artist.url | escape }}">{{ artist.name | escape }}</a>
+          <span class="plays">{{ artist.playcount }}</span>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+    {% endif %}
+  </div>
+  {% if lastfm.top_tracks_3month %}
+  <h2>Top songs · 3 months</h2>
+  <ol>
+    {% for track in lastfm.top_tracks_3month.items %}
+    <li>
+      <span>
+        <a href="{{ track.youtube | escape }}">{{ track.name | escape }}</a>
+        <span class="artist">{{ track.artist | escape }}</span>
+      </span>
+      <span class="plays">{{ track.playcount }}</span>
+    </li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+</section>
+{% endif %}

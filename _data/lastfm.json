@@ -1,0 +1,197 @@
+{
+  "top_artists_overall": {
+    "updated": "2026-12-22",
+    "items": [
+      {
+        "name": "Aries",
+        "url": "https://www.last.fm/music/Aries",
+        "playcount": 5214
+      },
+      {
+        "name": "Dominic Fike",
+        "url": "https://www.last.fm/music/Dominic+Fike",
+        "playcount": 3967
+      },
+      {
+        "name": "Juice WRLD",
+        "url": "https://www.last.fm/music/Juice+WRLD",
+        "playcount": 3492
+      },
+      {
+        "name": "Trippie Redd",
+        "url": "https://www.last.fm/music/Trippie+Redd",
+        "playcount": 3326
+      },
+      {
+        "name": "Kid Cudi",
+        "url": "https://www.last.fm/music/Kid+Cudi",
+        "playcount": 3284
+      },
+      {
+        "name": "Drake",
+        "url": "https://www.last.fm/music/Drake",
+        "playcount": 3117
+      },
+      {
+        "name": "Kanye West",
+        "url": "https://www.last.fm/music/Kanye+West",
+        "playcount": 3040
+      },
+      {
+        "name": "Brevin Kim",
+        "url": "https://www.last.fm/music/Brevin+Kim",
+        "playcount": 2894
+      },
+      {
+        "name": "Lil Uzi Vert",
+        "url": "https://www.last.fm/music/Lil+Uzi+Vert",
+        "playcount": 2599
+      },
+      {
+        "name": "SAINt JHN",
+        "url": "https://www.last.fm/music/SAINt+JHN",
+        "playcount": 2198
+      }
+    ]
+  },
+  "top_artists_3month": {
+    "updated": "2026-12-22",
+    "items": [
+      {
+        "name": "Dominic Fike",
+        "url": "https://www.last.fm/music/Dominic+Fike",
+        "playcount": 807
+      },
+      {
+        "name": "glaive",
+        "url": "https://www.last.fm/music/glaive",
+        "playcount": 350
+      },
+      {
+        "name": "Brevin Kim",
+        "url": "https://www.last.fm/music/Brevin+Kim",
+        "playcount": 275
+      },
+      {
+        "name": "2hollis",
+        "url": "https://www.last.fm/music/2hollis",
+        "playcount": 262
+      },
+      {
+        "name": "Ninajirachi",
+        "url": "https://www.last.fm/music/Ninajirachi",
+        "playcount": 224
+      },
+      {
+        "name": "bassvictim",
+        "url": "https://www.last.fm/music/bassvictim",
+        "playcount": 203
+      },
+      {
+        "name": "Quadeca",
+        "url": "https://www.last.fm/music/Quadeca",
+        "playcount": 196
+      },
+      {
+        "name": "Aries",
+        "url": "https://www.last.fm/music/Aries",
+        "playcount": 127
+      },
+      {
+        "name": "Pardon My Take",
+        "url": "https://www.last.fm/music/Pardon+My+Take",
+        "playcount": 122
+      },
+      {
+        "name": "Ciarán",
+        "url": "https://www.last.fm/music/Ciar%C3%A1n",
+        "playcount": 120
+      }
+    ]
+  },
+  "top_tracks_3month": {
+    "updated": "2026-12-22",
+    "items": [
+      {
+        "name": "Pangea",
+        "artist": "Dominic Fike",
+        "url": "https://www.last.fm/music/Dominic+Fike/_/Pangea",
+        "playcount": 116,
+        "youtube": "https://www.youtube.com/results?search_query=Dominic+Fike+Pangea",
+        "youtube_direct": false
+      },
+      {
+        "name": "Wallflower",
+        "artist": "Dominic Fike",
+        "url": "https://www.last.fm/music/Dominic+Fike/_/Wallflower",
+        "playcount": 103,
+        "youtube": "https://www.youtube.com/results?search_query=Dominic+Fike+Wallflower",
+        "youtube_direct": false
+      },
+      {
+        "name": "Galvarino",
+        "artist": "Ciarán",
+        "url": "https://www.last.fm/music/Ciar%C3%A1n/_/Galvarino",
+        "playcount": 99,
+        "youtube": "https://www.youtube.com/results?search_query=Ciar%C3%A1n+Galvarino",
+        "youtube_direct": false
+      },
+      {
+        "name": "Pardon My French",
+        "artist": "glaive",
+        "url": "https://www.last.fm/music/glaive/_/Pardon+My+French",
+        "playcount": 95,
+        "youtube": "https://www.youtube.com/results?search_query=glaive+Pardon+My+French",
+        "youtube_direct": false
+      },
+      {
+        "name": "LILY WAS A CAVALIER",
+        "artist": "Dominic Fike",
+        "url": "https://www.last.fm/music/Dominic+Fike/_/LILY+WAS+A+CAVALIER",
+        "playcount": 93,
+        "youtube": "https://www.youtube.com/results?search_query=Dominic+Fike+LILY+WAS+A+CAVALIER",
+        "youtube_direct": false
+      },
+      {
+        "name": "CASTING CALL",
+        "artist": "Dominic Fike",
+        "url": "https://www.last.fm/music/Dominic+Fike/_/CASTING+CALL",
+        "playcount": 85,
+        "youtube": "https://www.youtube.com/results?search_query=Dominic+Fike+CASTING+CALL",
+        "youtube_direct": false
+      },
+      {
+        "name": "Squeeze",
+        "artist": "Dominic Fike",
+        "url": "https://www.last.fm/music/Dominic+Fike/_/Squeeze",
+        "playcount": 84,
+        "youtube": "https://www.youtube.com/results?search_query=Dominic+Fike+Squeeze",
+        "youtube_direct": false
+      },
+      {
+        "name": "Good grief",
+        "artist": "Quadeca",
+        "url": "https://www.last.fm/music/Quadeca/_/Good+grief",
+        "playcount": 77,
+        "youtube": "https://www.youtube.com/results?search_query=Quadeca+Good+grief",
+        "youtube_direct": false
+      },
+      {
+        "name": "warhorse",
+        "artist": "2hollis",
+        "url": "https://www.last.fm/music/2hollis/_/warhorse",
+        "playcount": 75,
+        "youtube": "https://www.youtube.com/results?search_query=2hollis+warhorse",
+        "youtube_direct": false
+      },
+      {
+        "name": "White Keys",
+        "artist": "Dominic Fike",
+        "url": "https://www.last.fm/music/Dominic+Fike/_/White+Keys",
+        "playcount": 71,
+        "youtube": "https://www.youtube.com/results?search_query=Dominic+Fike+White+Keys",
+        "youtube_direct": false
+      }
+    ]
+  }
+}
