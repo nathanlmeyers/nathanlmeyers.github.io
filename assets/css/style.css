@@ -90,10 +90,11 @@ header,
   padding: 0 1.5rem;
 }
 
-/* With the side column open the page fills the window: the main column keeps a
-   third and the stats take two thirds, split into a pane of numbers on the left
-   and a pane of music on the right. Below that width everything stacks under the
-   main column instead. */
+/* With the stats open the page fills the window in three equal columns: the
+   numbers to the left of the main column and the music to its right, so the main
+   column stays in the centre. The aside steps out of the layout (display:
+   contents) to let its two sections sit on either side. Below that width
+   everything stacks under the main column instead. */
 @media (min-width: 1000px) {
   header,
   .page {
@@ -107,16 +108,30 @@ header,
 
   .two-col .page {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: 6ch;
     align-items: start;
   }
 
   .two-col aside {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: 6ch;
-    align-items: start;
+    display: contents;
+  }
+
+  .two-col main,
+  .two-col aside > section {
+    grid-row: 1;
+  }
+
+  .two-col .numbers {
+    grid-column: 1;
+  }
+
+  .two-col main {
+    grid-column: 2;
+  }
+
+  .two-col .lastfm {
+    grid-column: 3;
   }
 }
 
@@ -235,9 +250,9 @@ main {
   padding-bottom: 5rem;
 }
 
-/* Side column: "more stats" opens it and "less stats" closes it. While open, the music
-   section in the main column hands over to the full lists there. Without
-   scripts nothing is hidden and the column simply follows the main one. */
+/* Stats: "more stats" opens them and "less stats" closes them. While open, the
+   music section in the main column hands over to the full lists there. Without
+   scripts nothing is hidden and the stats simply follow the main column. */
 aside {
   padding-bottom: 5rem;
 }
@@ -258,9 +273,11 @@ aside:focus {
   padding-bottom: 0;
 }
 
+/* Side by side, each pane takes the padding the aside would have given it. */
 @media (min-width: 1000px) {
-  .two-col aside {
+  .two-col aside > section {
     padding-top: 1.25rem;
+    padding-bottom: 5rem;
   }
 
   .two-col aside > section h2 {
@@ -388,7 +405,7 @@ ul li:not(:last-child)::after {
   border: 0;
 }
 
-/* Last.fm top-ten lists in the side column. */
+/* Last.fm top-ten lists in the music pane. */
 .lastfm ol {
   list-style: none;
   counter-reset: rank;

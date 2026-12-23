@@ -1,5 +1,5 @@
 /*
-  "more stats": opens the side column (dashboard tiles and the full music
+  "more stats": opens the stats panes (dashboard tiles and the full music
   lists), runs the scheduled next-train tile, and reads out the line chart.
 */
 (function () {
