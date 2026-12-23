@@ -1,6 +1,6 @@
 /*
   "more stats": opens the side column (dashboard tiles and the full music
-  lists), and runs the scheduled next-train tile.
+  lists), runs the scheduled next-train tile, and reads out the line chart.
 */
 (function () {
   var body = document.body;
@@ -26,18 +26,76 @@
     setOpen(!body.classList.contains('two-col'));
   });
 
-  // Each top-ten list shows five entries until its own "more" is pressed.
-  document.querySelectorAll('.lastfm ol').forEach(function (list) {
+  // Each top-ten list shows five entries, and the bike lane chart five years, until
+  // its own "more" is pressed. data-more renames that button.
+  document.querySelectorAll('.lastfm ol, .bike-miles').forEach(function (list) {
     if (!list.querySelector('.extra')) return;
     var button = document.createElement('button');
     button.type = 'button';
     button.className = 'toggle list-more';
-    button.textContent = 'more';
+    button.textContent = list.dataset.more || 'more';
     button.addEventListener('click', function () {
       list.classList.add('expanded');
       button.remove();
     });
     list.insertAdjacentElement('afterend', button);
+  });
+
+  /* Line charts: a hairline follows the pointer (or the arrow keys) to the nearest
+     year, and that year's values, read from the chart's hidden table, take the
+     place of the year labels under the chart. */
+  document.querySelectorAll('.line-chart').forEach(function (chart) {
+    var plot = chart.querySelector('.line-plot');
+    var years = chart.querySelector('.line-years');
+    var heads = chart.querySelectorAll('thead th');
+    var rows = chart.querySelectorAll('tbody tr');
+    if (!plot || !years || rows.length < 2) return;
+
+    var last = rows.length - 1;
+    var active = null;
+    var readout = document.createElement('p');
+    readout.className = 'line-readout';
+    years.appendChild(readout);
+    var hair = document.createElement('span');
+    hair.className = 'line-hair';
+    hair.hidden = true;
+    plot.appendChild(hair);
+
+    function show(index) {
+      active = Math.max(0, Math.min(last, index));
+      hair.style.left = (active * 100 / last) + '%';
+      hair.hidden = false;
+      var cells = rows[active].children;
+      var parts = [cells[0].textContent];
+      for (var i = 1; i < cells.length; i++) {
+        parts.push(heads[i].textContent + ' ' + cells[i].textContent);
+      }
+      readout.textContent = parts.join(' \u00b7 ');
+      chart.classList.add('reading');
+    }
+
+    function hide() {
+      active = null;
+      hair.hidden = true;
+      chart.classList.remove('reading');
+    }
+
+    function nearest(event) {
+      var box = plot.getBoundingClientRect();
+      return Math.round((event.clientX - box.left) / box.width * last);
+    }
+
+    plot.tabIndex = 0;
+    plot.addEventListener('pointermove', function (event) { show(nearest(event)); });
+    plot.addEventListener('pointerdown', function (event) { show(nearest(event)); });
+    plot.addEventListener('pointerleave', hide);
+    plot.addEventListener('focus', function () { if (active === null) show(last); });
+    plot.addEventListener('blur', hide);
+    plot.addEventListener('keydown', function (event) {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      show((active === null ? last : active) + (event.key === 'ArrowLeft' ? -1 : 1));
+    });
   });
 
   /* Next train, from the published timetable (assets/data/bart.json): it knows

@@ -1,0 +1,60 @@
+{% comment %}
+  Average bus speed for the two agencies: the latest figures over one line per
+  agency. The lines are an SVG stretched to the plot, so gridlines, labels and end
+  marks are HTML placed by percentage. The hidden table holds every value;
+  assets/js/more.js reads it to show a year's figures, in place of the year
+  labels, while the pointer is over the chart.
+{% endcomment %}
+{% assign bus = include.bus %}
+{% assign span = bus.axis.max | minus: bus.axis.min %}
+{% assign last = bus.years.size | minus: 1 %}
+<div class="tile tile-wide">
+  <dl class="chart-totals">
+    {% for agency in bus.agencies %}
+    <div>
+      <dt><span class="chart-key chart-key-line {% cycle 'ink-east', 'ink-west' %}" aria-hidden="true"></span>{{ agency.name }} average bus speed</dt>
+      <dd class="tile-value"><a href="https://data.transportation.gov/d/8bui-9xvu" title="miles per hour in service, layovers included; {{ bus.years.last }}{% if bus.through != "" %} through {{ bus.through }}{% endif %}">{{ agency.mph.last | round: 1 }} mph</a></dd>
+    </div>
+    {% endfor %}
+  </dl>
+  <div class="line-chart">
+    <div class="line-plot" role="img" aria-label="Average bus speed by year, {{ bus.years.first }} to {{ bus.years.last }}">
+      {% for tick in bus.axis.ticks %}
+      <span class="line-tick" style="top: {{ bus.axis.max | minus: tick | times: 100.0 | divided_by: span | round: 2 }}%"><span>{{ tick }}</span></span>
+      {% endfor %}
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        {% for agency in bus.agencies %}
+        <polyline class="{% cycle 'lines': 'ink-east', 'ink-west' %}" points="{% for mph in agency.mph %}{{ forloop.index0 | times: 100.0 | divided_by: last | round: 2 }},{{ bus.axis.max | minus: mph | times: 100.0 | divided_by: span | round: 2 }} {% endfor %}" />
+        {% endfor %}
+      </svg>
+      {% for agency in bus.agencies %}
+      <span class="line-end {% cycle 'ends': 'ink-east', 'ink-west' %}" style="top: {{ bus.axis.max | minus: agency.mph.last | times: 100.0 | divided_by: span | round: 2 }}%"></span>
+      {% endfor %}
+    </div>
+    <div class="line-years" aria-hidden="true">
+      {% for year in bus.years %}
+      {% assign back = last | minus: forloop.index0 | modulo: 6 %}
+      {% if back == 0 %}<span style="left: {{ forloop.index0 | times: 100.0 | divided_by: last | round: 2 }}%">{{ year }}</span>{% endif %}
+      {% endfor %}
+    </div>
+    <div class="visually-hidden">
+    <table>
+      <caption>Average bus speed in service, miles per hour</caption>
+      <thead>
+        <tr>
+          <th scope="col">year</th>
+          {% for agency in bus.agencies %}<th scope="col">{{ agency.name }}</th>{% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for year in bus.years %}
+        <tr>
+          <th scope="row">{{ year }}</th>
+          {% for agency in bus.agencies %}<td>{{ agency.mph[forloop.parentloop.index0] | round: 1 }}</td>{% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>

@@ -2,12 +2,13 @@
 """Refresh the numbers behind the "more stats" panel.
 
 Writes two files:
-  _data/dashboard.json    median 1-bed rents and team records, rendered by Jekyll
+  _data/dashboard.json    rents, bikeways, bus speeds and team records, rendered by Jekyll
   assets/data/bart.json   scheduled 19th St Oakland -> Civic Center departures,
                           read by the page's script to show the next train
 
 Each source is fetched independently. If one fails, its previous value is kept,
 the others are still written, and the script exits non-zero so the run is flagged.
+The script runs daily, but sources in MONTHLY are only fetched once a calendar month.
 No API keys are needed.
 """
 
@@ -16,8 +17,10 @@ import datetime
 import io
 import json
 import os
+import re
 import statistics
 import sys
+import urllib.parse
 import urllib.request
 import zipfile
 
@@ -28,6 +31,10 @@ USER_AGENT = "site-dashboard-updater/1.0"
 
 SF_RENT_API = "https://www.transparentrent.com/api/new/sf"
 OAKLAND_RENT_DB = "https://nathanlmeyers.github.io/oakland-rent/data/db.json"
+OAKLAND_BIKEWAYS = "https://data.oaklandca.gov/api/views/6e52-b8q8.json"
+OAKLAND_BIKEWAYS_ROWS = "https://data.oaklandca.gov/resource/6e52-b8q8.json"
+SF_BIKEWAYS_ROWS = "https://data.sfgov.org/resource/ygmz-vaxd.json"
+NTD_MONTHLY_ROWS = "https://data.transportation.gov/resource/8bui-9xvu.json"
 ESPN_TEAM_API = "https://site.api.espn.com/apis/site/v2/sports/{sport}/teams/{team}"
 BART_GTFS = "https://www.bart.gov/dev/schedules/google_transit.zip"
 
@@ -36,6 +43,18 @@ TEAMS = {
     "steelers": ("football/nfl", "pit"),
 }
 BART_FROM, BART_TO = "19TH", "CIVC"
+# National Transit Database ids, in the order the chart draws them.
+BUS_AGENCIES = {"90014": "ac transit", "90015": "muni"}
+# Every fixed-route bus mode: motor, commuter (Transbay), rapid (Tempo) and trolley.
+# Transbay was reported as motor bus until mid-2013, so leaving it out would fake a drop.
+BUS_MODES = ("MB", "CB", "RB", "TB")
+
+# OakDOT republishes its bikeway inventory about twice a year, SFMTA quarterly and
+# the National Transit Database monthly, so a daily fetch is wasted.
+MONTHLY = {"bikeways_oakland", "bikeways_sf", "bus_speeds"}
+# The two cities share one stacked chart, so both series start in the same year:
+# the year of the earliest protected lane in either inventory.
+BIKEWAYS_SINCE = 2011
 
 
 def fetch(url):
@@ -99,6 +118,108 @@ def oakland_rent():
         return rent(series[as_of]["1"], as_of, None, None)
     previous = min(older, key=lambda d: abs(days_between(d, as_of) - 30))
     return rent(series[as_of]["1"], as_of, series[previous]["1"], previous)
+
+
+def bikeways(annual, as_of):
+    """One bike lane tile: cumulative protected miles at the end of each year.
+
+    `annual` maps the year a lane took its current form to its miles, counting each
+    direction separately. Lanes since removed or rebuilt are missing from earlier
+    years, so the past is an estimate. Undated lanes (year 0) count from the start.
+    """
+    if not annual or max(annual) > as_of.year:
+        raise ValueError(f"unexpected bikeway years {sorted(annual)[-3:]}")
+    series = []
+    for year in range(BIKEWAYS_SINCE, as_of.year + 1):
+        total = sum(miles for built, miles in annual.items() if built <= year)
+        series.append({"year": year, "miles": f"{total:.1f}"})
+    return {
+        "as_of": as_of.strftime("%b %Y").lower(),
+        "checked": datetime.date.today().isoformat(),
+        "series": series,
+    }
+
+
+def oakland_bikeways():
+    """OakDOT's bikeway inventory, Class 4 (separated) only."""
+    description = json.loads(fetch(OAKLAND_BIKEWAYS))["description"]
+    match = re.search(r"as of ([A-Za-z]+ [0-9]+, [0-9]{4})", description)
+    if not match:
+        raise ValueError("missing Oakland inventory date")
+    as_of = datetime.datetime.strptime(match.group(1), "%B %d, %Y")
+    rows = json.loads(fetch(
+        OAKLAND_BIKEWAYS_ROWS
+        + "?$select=yearofcurrentclass,existingclass,sum(centerlinemiles),sum(lanemiles_existing)"
+        "&$group=yearofcurrentclass,existingclass&$where=existingclass%20like%20%274%25%27"
+    ))
+    annual = {}
+    for row in rows:
+        year = int(row.get("yearofcurrentclass") or 0)
+        # Mixed classes have protection on only one side of the street.
+        field = "sum_lanemiles_existing" if row["existingclass"] == "4" else "sum_centerlinemiles"
+        annual[year] = annual.get(year, 0) + float(row[field])
+    return bikeways(annual, as_of)
+
+
+def sf_bikeways():
+    """SFMTA's bike network, Class IV (separated) only. Each row is one direction of a block.
+
+    A block is dated by its last upgrade, falling back to its first install: on an
+    upgraded block the install year is when any bikeway first appeared there, often
+    decades before it was protected.
+    """
+    rows = json.loads(fetch(
+        SF_BIKEWAYS_ROWS
+        + "?$select=install_yr,update_yr,sum(length)"
+        "&$group=install_yr,update_yr&$where=facility_t=%27CLASS%20IV%27"
+    ))
+    annual = {}
+    for row in rows:
+        year = int(row.get("update_yr") or 0) or int(row.get("install_yr") or 0)
+        annual[year] = annual.get(year, 0) + float(row["sum_length"])
+    # Rows carry their own timestamps; the newest across the whole network dates the inventory.
+    newest = json.loads(fetch(SF_BIKEWAYS_ROWS + "?$select=max(data_as_of)"))[0]["max_data_as_of"]
+    return bikeways(annual, datetime.datetime.fromisoformat(newest))
+
+
+def bus_speeds():
+    """Average speed in service by calendar year: revenue miles over revenue hours.
+
+    Revenue hours include layovers at the end of a line, so this runs slower than
+    a bus in motion. The latest year is usually partial; "through" names its last month.
+    """
+    query = urllib.parse.urlencode({
+        "$select": "ntd_id,date_extract_y(date) as year,sum(vrm),sum(vrh),max(date)",
+        "$where": f"ntd_id in{tuple(BUS_AGENCIES)} and mode in{BUS_MODES} and vrm > 0 and vrh > 0",
+        "$group": "ntd_id,year",
+        "$order": "year",
+    })
+    speeds, latest = {}, {}
+    for row in json.loads(fetch(NTD_MONTHLY_ROWS + "?" + query)):
+        agency, year = row["ntd_id"], int(row["year"])
+        speeds.setdefault(agency, {})[year] = round(float(row["sum_vrm"]) / float(row["sum_vrh"]), 2)
+        latest[agency] = max(latest.get(agency, ""), row["max_date"])
+    if set(speeds) != set(BUS_AGENCIES) or len(set(latest.values())) != 1:
+        raise RuntimeError(f"agencies report through different months: {latest}")
+    years = sorted(set.intersection(*(set(by_year) for by_year in speeds.values())))
+    if years != list(range(years[0], years[-1] + 1)):
+        raise RuntimeError(f"gap in reported years: {years}")
+
+    through = datetime.datetime.fromisoformat(next(iter(latest.values())))
+    values = [speeds[agency][year] for agency in BUS_AGENCIES for year in years]
+    low, high = int(min(values)), int(max(values)) + 1
+    return {
+        "as_of": through.strftime("%b %Y").lower(),
+        "checked": datetime.date.today().isoformat(),
+        # Empty when the latest year is complete.
+        "through": "" if through.month == 12 else through.strftime("%b").lower(),
+        "years": years,
+        "axis": {"min": low, "max": high, "ticks": [t for t in range(low, high + 1) if t % 2 == 0]},
+        "agencies": [
+            {"name": name, "mph": [speeds[agency][year] for year in years]}
+            for agency, name in BUS_AGENCIES.items()
+        ],
+    }
 
 
 def team_record(sport, team):
@@ -211,15 +332,23 @@ def main():
             return None
 
     sources = {
+        "bikeways_oakland": oakland_bikeways,
+        "bikeways_sf": sf_bikeways,
+        "bus_speeds": bus_speeds,
         "rent_sf": sf_rent,
         "rent_oakland": oakland_rent,
         **{name: (lambda args=args: team_record(*args)) for name, args in TEAMS.items()},
     }
+    this_month = datetime.date.today().isoformat()[:7]
     for key, fetcher in sources.items():
+        previous = dashboard.get(key, {})
+        # "checked" only moves on a successful fetch, so a failed one is retried the next day.
+        if key in MONTHLY and previous.get("checked", "")[:7] == this_month:
+            print(f"{key}: already checked this month")
+            continue
         value = attempt(key, fetcher)
         if value is not None:
             # A team's "as_of" only moves when its record does, so quiet days make no commit.
-            previous = dashboard.get(key, {})
             if "record" in value and previous.get("record") == value["record"]:
                 value["as_of"] = previous.get("as_of", value["as_of"])
             dashboard[key] = value

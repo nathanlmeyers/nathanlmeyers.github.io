@@ -1,5 +1,5 @@
 {% comment %}
-  Dashboard tiles. Rents and records come from _data/dashboard.json; the train
+  Dashboard tiles. Rents, bikeways, bus speeds and records come from _data/dashboard.json; the train
   tile is filled in by assets/js/more.js from assets/data/bart.json.
 {% endcomment %}
 {% assign numbers = site.data.dashboard %}
@@ -29,6 +29,12 @@
       <p class="tile-value" id="bart-time">--:--</p>
       <p class="tile-note" id="bart-note">needs javascript</p>
     </div>
+    {% if numbers.bikeways_oakland and numbers.bikeways_sf %}
+    {% include bikeways.html oakland=numbers.bikeways_oakland sf=numbers.bikeways_sf %}
+    {% endif %}
+    {% if numbers.bus_speeds %}
+    {% include bus_speeds.html bus=numbers.bus_speeds %}
+    {% endif %}
     {% if numbers.celtics %}
     <div class="tile">
       <p class="tile-label">celtics</p>
