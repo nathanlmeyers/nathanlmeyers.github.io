@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh the numbers behind the "more stats" panel.
+"""Refresh the numbers behind the "more stuff" panel.
 
 Writes two files:
   _data/dashboard.json    rents, bikeways, bus speeds and team records, rendered by Jekyll

@@ -40,9 +40,21 @@ jobs:
           esac
           python3 scripts/update_lastfm.py --sections "$sections"
 
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.x"
+
+      # Only a new number one is drawn. The lists still publish if this fails;
+      # that artist shows an empty frame until a later run succeeds.
+      - name: Draw a portrait for a new number-one artist
+        continue-on-error: true
+        run: |
+          pip install -r scripts/requirements.txt
+          python3 scripts/update_portraits.py
+
       - name: Commit if changed
         run: |
-          git add _data/lastfm.json
+          git add _data/lastfm.json _data/portraits.json
           if git diff --cached --quiet; then
             echo "No changes"
             exit 0
