@@ -14,6 +14,9 @@ Environment:
   LASTFM_USER      Last.fm username (default: natedogg7768)
   YOUTUBE_API_KEY  optional. With it, tracks link straight to a video;
                    without it, they link to a YouTube search for the track.
+
+Each track with a video link is also checked (no key needed) for whether that
+video can be embedded; the site embeds the highest-ranked track that can.
 """
 
 import argparse
@@ -28,6 +31,7 @@ import urllib.request
 DATA_FILE = os.path.join(os.path.dirname(__file__), "..", "_data", "lastfm.json")
 LASTFM_API = "https://ws.audioscrobbler.com/2.0/"
 YOUTUBE_API = "https://www.googleapis.com/youtube/v3/search"
+YOUTUBE_OEMBED = "https://www.youtube.com/oembed"
 USER_AGENT = "lastfm-site-updater/1.0"
 LIMIT = 10
 
@@ -99,6 +103,23 @@ def youtube_link(artist, track, cache):
     return "https://www.youtube.com/results?" + urllib.parse.urlencode({"search_query": query}), False
 
 
+def youtube_embed_id(url):
+    """The id of a video the site can embed for a track, or "" if there is none.
+
+    oEmbed answers only for videos that exist and whose owner allows embedding. It
+    also names the channel: "<artist> - Topic" channels hold YouTube's generated
+    audio-only uploads (a still of the album cover), which are not music videos.
+    """
+    try:
+        info = get_json(YOUTUBE_OEMBED, {"url": url, "format": "json"})
+    except (RuntimeError, OSError, ValueError) as error:
+        print(f"warning: {url} cannot be embedded ({error})", file=sys.stderr)
+        return ""
+    if info.get("author_name", "").endswith(" - Topic"):
+        return ""
+    return urllib.parse.parse_qs(urllib.parse.urlsplit(url).query).get("v", [""])[0]
+
+
 def top_tracks(period, previous):
     # Reuse video links found on earlier runs so each track costs one YouTube search, ever.
     cache = {
@@ -118,6 +139,8 @@ def top_tracks(period, previous):
                 "playcount": int(t["playcount"]),
                 "youtube": url,
                 "youtube_direct": direct,
+                # Checked on every run: videos get taken down or locked.
+                "youtube_embed_id": youtube_embed_id(url) if direct else "",
             }
         )
     return tracks

@@ -118,7 +118,8 @@
         "url": "https://www.last.fm/music/Dominic+Fike/_/Pangea",
         "playcount": 116,
         "youtube": "https://www.youtube.com/watch?v=q6bZfFQH-OI",
-        "youtube_direct": true
+        "youtube_direct": true,
+        "youtube_embed_id": "q6bZfFQH-OI"
       },
       {
         "name": "Wallflower",
@@ -126,7 +127,8 @@
         "url": "https://www.last.fm/music/Dominic+Fike/_/Wallflower",
         "playcount": 103,
         "youtube": "https://www.youtube.com/watch?v=b1jjURWPLy4",
-        "youtube_direct": true
+        "youtube_direct": true,
+        "youtube_embed_id": "b1jjURWPLy4"
       },
       {
         "name": "Galvarino",
@@ -134,7 +136,8 @@
         "url": "https://www.last.fm/music/Ciar%C3%A1n/_/Galvarino",
         "playcount": 99,
         "youtube": "https://www.youtube.com/watch?v=SJttKE1-Ocw",
-        "youtube_direct": true
+        "youtube_direct": true,
+        "youtube_embed_id": "SJttKE1-Ocw"
       },
       {
         "name": "Pardon My French",
@@ -142,7 +145,8 @@
         "url": "https://www.last.fm/music/glaive/_/Pardon+My+French",
         "playcount": 95,
         "youtube": "https://www.youtube.com/watch?v=DpSHUXJqgOE",
-        "youtube_direct": true
+        "youtube_direct": true,
+        "youtube_embed_id": "DpSHUXJqgOE"
       },
       {
         "name": "LILY WAS A CAVALIER",
@@ -150,7 +154,8 @@
         "url": "https://www.last.fm/music/Dominic+Fike/_/LILY+WAS+A+CAVALIER",
         "playcount": 93,
         "youtube": "https://www.youtube.com/watch?v=0CInE6FqRM8",
-        "youtube_direct": true
+        "youtube_direct": true,
+        "youtube_embed_id": "0CInE6FqRM8"
       },
       {
         "name": "CASTING CALL",
@@ -158,7 +163,8 @@
         "url": "https://www.last.fm/music/Dominic+Fike/_/CASTING+CALL",
         "playcount": 85,
         "youtube": "https://www.youtube.com/watch?v=C5L5k_n44jY",
-        "youtube_direct": true
+        "youtube_direct": true,
+        "youtube_embed_id": "C5L5k_n44jY"
       },
       {
         "name": "Squeeze",
@@ -166,7 +172,8 @@
         "url": "https://www.last.fm/music/Dominic+Fike/_/Squeeze",
         "playcount": 84,
         "youtube": "https://www.youtube.com/watch?v=ddt28NTtEN8",
-        "youtube_direct": true
+        "youtube_direct": true,
+        "youtube_embed_id": "ddt28NTtEN8"
       },
       {
         "name": "Good grief",
@@ -174,7 +181,8 @@
         "url": "https://www.last.fm/music/Quadeca/_/Good+grief",
         "playcount": 77,
         "youtube": "https://www.youtube.com/watch?v=GnQ2rjf-ye8",
-        "youtube_direct": true
+        "youtube_direct": true,
+        "youtube_embed_id": ""
       },
       {
         "name": "warhorse",
@@ -182,7 +190,8 @@
         "url": "https://www.last.fm/music/2hollis/_/warhorse",
         "playcount": 75,
         "youtube": "https://www.youtube.com/watch?v=BThCK0HF1Dw",
-        "youtube_direct": true
+        "youtube_direct": true,
+        "youtube_embed_id": "BThCK0HF1Dw"
       },
       {
         "name": "White Keys",
@@ -190,7 +199,8 @@
         "url": "https://www.last.fm/music/Dominic+Fike/_/White+Keys",
         "playcount": 71,
         "youtube": "https://www.youtube.com/watch?v=9uQH2snq0EE",
-        "youtube_direct": true
+        "youtube_direct": true,
+        "youtube_embed_id": "9uQH2snq0EE"
       }
     ]
   }

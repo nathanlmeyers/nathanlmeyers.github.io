@@ -90,8 +90,10 @@ header,
   padding: 0 1.5rem;
 }
 
-/* With the side column open the page widens to two columns, which carries the
-   main column to the left. Below that width the panels stack under it. */
+/* With the side column open the page fills the window: the main column keeps a
+   third and the stats take two thirds, split into a pane of numbers on the left
+   and a pane of music on the right. Below that width everything stacks under the
+   main column instead. */
 @media (min-width: 1000px) {
   header,
   .page {
@@ -100,12 +102,19 @@ header,
 
   .two-col header,
   .two-col .page {
-    max-width: calc(80ch + 6ch + 56ch + 3rem);
+    max-width: 100%;
   }
 
   .two-col .page {
     display: grid;
-    grid-template-columns: minmax(0, 80fr) minmax(0, 56fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: 6ch;
+    align-items: start;
+  }
+
+  .two-col aside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: 6ch;
     align-items: start;
   }
@@ -239,7 +248,8 @@ aside:focus {
 
 .js body:not(.two-col) aside,
 .js .two-col .favorites,
-.js .lastfm ol:not(.expanded) .extra {
+.js .lastfm ol:not(.expanded) .extra,
+.js .bike-miles:not(.expanded) .extra {
   display: none;
 }
 
@@ -253,8 +263,15 @@ aside:focus {
     padding-top: 1.25rem;
   }
 
-  .two-col aside > :first-child h2 {
+  .two-col aside > section h2 {
     margin-top: 0;
+  }
+}
+
+/* Three columns in a small window leave too little room for tiles side by side. */
+@media (min-width: 1000px) and (max-width: 1199px) {
+  .two-col .tiles {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -357,6 +374,20 @@ ul li:not(:last-child)::after {
   margin-left: 1ch;
 }
 
+/* The top song's music video, framed like a tile. */
+.video {
+  aspect-ratio: 16 / 9;
+  margin-top: 0.5rem;
+  border: 1px dashed var(--rule);
+}
+
+.video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
 /* Last.fm top-ten lists in the side column. */
 .lastfm ol {
   list-style: none;
@@ -439,6 +470,207 @@ ul li:not(:last-child)::after {
 
 @media (max-width: 480px) {
   .tiles {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Paired charts: an East Bay figure beside a San Francisco one, over a chart of
+   both. The East Bay is drawn in the text ink and San Francisco in the faint one;
+   the marks by the totals are the key. */
+.chart-totals {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 1ch;
+}
+
+/* A label that wraps in one column must not push its figure below the other's. */
+.chart-totals > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.chart-totals dt {
+  color: var(--text-faint);
+}
+
+.ink-east {
+  --ink: var(--text);
+}
+
+.ink-west {
+  --ink: var(--text-faint);
+}
+
+.chart-key {
+  display: inline-block;
+  width: 1ch;
+  height: 0.65em;
+  margin-right: 1ch;
+  background: var(--ink);
+}
+
+.chart-key-line {
+  width: 2ch;
+  height: 2px;
+  vertical-align: middle;
+}
+
+/* Fixed year and value columns leave the rest of the row to the bars. */
+.bike-miles {
+  width: 100%;
+  table-layout: fixed;
+  margin: 0.35rem 0 0.1rem;
+  border-collapse: collapse;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.bike-miles th {
+  font-weight: normal;
+  text-align: left;
+}
+
+.bike-miles th:first-child {
+  width: 4ch;
+}
+
+.bike-miles thead th {
+  color: var(--text-faint);
+}
+
+.bike-miles td:first-of-type {
+  padding: 0 1ch;
+}
+
+.bike-miles thead th:nth-child(n + 3),
+.bike-miles td:nth-child(n + 3) {
+  width: 5ch;
+  text-align: right;
+}
+
+.bike-miles + .list-more {
+  margin-left: 0;
+  font-size: 0.8rem;
+}
+
+.bike-miles tbody tr:last-child {
+  color: var(--text);
+}
+
+.bike-bar {
+  display: flex;
+  gap: 2px;
+}
+
+.bike-bar span {
+  flex: none;
+  min-width: 1px; /* Oakland's first lanes would otherwise round to nothing */
+  height: 0.65em;
+  background: var(--ink);
+}
+
+/* Line chart. The gutters hold the axis labels: speeds on the left, and half of
+   the last year's label on the right. */
+.line-chart {
+  margin-top: 0.6rem;
+  padding: 0 2ch 0 3ch;
+  color: var(--text-faint);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.line-plot {
+  position: relative;
+  height: 8.5rem;
+  touch-action: pan-y;
+}
+
+.line-plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.line-plot polyline {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.line-tick {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.line-tick span {
+  position: absolute;
+  right: 100%;
+  margin-right: 1ch;
+  transform: translateY(-50%);
+  line-height: 1;
+}
+
+.line-end {
+  position: absolute;
+  left: 100%;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--bg);
+}
+
+/* Follows the pointer to the nearest year; added by assets/js/more.js. */
+.line-hair {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--text-muted);
+}
+
+.line-years {
+  position: relative;
+  height: 1.7em;
+  margin-top: 0.3rem;
+}
+
+.line-years span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+/* A hovered year's figures, shown over the year labels; added by assets/js/more.js. */
+.tile .line-readout {
+  font-size: inherit;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.line-chart:not(.reading) .line-readout,
+.line-chart.reading .line-years span {
+  visibility: hidden;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .chart-totals {
     grid-template-columns: 1fr;
   }
 }

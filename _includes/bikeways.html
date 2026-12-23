@@ -1,0 +1,52 @@
+{% comment %}
+  Protected bike lane miles in both cities: the latest figures over one stacked bar
+  per year, Oakland from the left edge and San Francisco after it. Both series start
+  in the same year. If one inventory runs a year past the other, the shorter one
+  carries its latest figure forward. Rows before the last five years carry class
+  "extra" and stay hidden until the "all years" button (added by assets/js/more.js)
+  is pressed.
+{% endcomment %}
+{% assign oak = include.oakland %}
+{% assign sf = include.sf %}
+{% assign scale = oak.series.last.miles | plus: sf.series.last.miles %}
+{% assign years = sf.series %}
+{% if oak.series.size > sf.series.size %}{% assign years = oak.series %}{% endif %}
+<div class="tile tile-wide">
+  <dl class="chart-totals">
+    <div>
+      <dt><span class="chart-key ink-east" aria-hidden="true"></span>oakland protected bike lanes</dt>
+      <dd class="tile-value"><a href="https://data.oaklandca.gov/d/6e52-b8q8" title="each direction counts separately; estimated from lanes in place as of {{ oak.as_of }}">{{ oak.series.last.miles }} mi</a></dd>
+    </div>
+    <div>
+      <dt><span class="chart-key ink-west" aria-hidden="true"></span>san francisco protected bike lanes</dt>
+      <dd class="tile-value"><a href="https://data.sfgov.org/d/ygmz-vaxd" title="each direction counts separately; estimated from lanes in place as of {{ sf.as_of }}">{{ sf.series.last.miles }} mi</a></dd>
+    </div>
+  </dl>
+  <table class="bike-miles" data-more="all years" aria-label="Cumulative protected bike lane miles by year">
+    <thead>
+      <tr>
+        <th scope="col"><span class="visually-hidden">year</span></th>
+        <td aria-hidden="true"></td>
+        <th scope="col">oak</th>
+        <th scope="col">sf</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for point in years %}
+      {% assign o = oak.series[forloop.index0] | default: oak.series.last %}
+      {% assign s = sf.series[forloop.index0] | default: sf.series.last %}
+      <tr{% if forloop.rindex > 5 %} class="extra"{% endif %} title="{{ point.year }}: oakland {{ o.miles }} mi, san francisco {{ s.miles }} mi">
+        <th scope="row">{{ point.year }}</th>
+        <td aria-hidden="true">
+          <div class="bike-bar">
+            {% if o.miles != "0.0" %}<span class="ink-east" style="width: {{ o.miles | times: 100.0 | divided_by: scale | round: 2 }}%"></span>{% endif %}
+            {% if s.miles != "0.0" %}<span class="ink-west" style="width: {{ s.miles | times: 100.0 | divided_by: scale | round: 2 }}%"></span>{% endif %}
+          </div>
+        </td>
+        <td>{{ o.miles }}</td>
+        <td>{{ s.miles }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

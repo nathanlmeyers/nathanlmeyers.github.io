@@ -1,11 +1,27 @@
 {% comment %}
   Top-ten lists for the side column. Entries 6-10 carry class "extra" and stay
   hidden until that list's "more" button (added by assets/js/more.js) is pressed.
+  Above them plays the music video of the top song, or of the highest-ranked song
+  that has one to embed.
 {% endcomment %}
 {% assign lastfm = site.data.lastfm %}
 {% if lastfm %}
 <section class="lastfm">
   <h2>music</h2>
+  {% assign video = nil %}
+  {% for track in lastfm.top_tracks_3month.items %}
+  {% if track.youtube_embed_id and track.youtube_embed_id != "" %}
+  {% assign video = track %}
+  {% assign video_rank = forloop.index %}
+  {% break %}
+  {% endif %}
+  {% endfor %}
+  {% if video %}
+  <h3>{% if video_rank == 1 %}top song{% else %}no. {{ video_rank }} song{% endif %} video, last 3 months</h3>
+  <div class="video">
+    <iframe src="https://www.youtube-nocookie.com/embed/{{ video.youtube_embed_id | url_encode }}" title="{{ video.name | escape }} by {{ video.artist | escape }}, music video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+  {% endif %}
   {% if lastfm.top_tracks_3month %}
   <h3>top songs, last 3 months</h3>
   <ol>
