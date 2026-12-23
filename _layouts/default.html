@@ -30,19 +30,20 @@
         <button type="button" id="theme-toggle" hidden></button>
       </nav>
       <div class="header-more">
-        <button type="button" class="toggle" id="more-stats" aria-controls="stats" aria-expanded="false" hidden>more stats</button>
+        <button type="button" class="toggle" id="more-stats" aria-controls="stats" aria-expanded="false" hidden>more stuff</button>
       </div>
       <div class="rule" aria-hidden="true">====================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================</div>
     </header>
 
     <div class="page">
       <main id="content">
+        <h2 class="pane-title">me</h2>
         {{ content }}
 
         {% include lastfm_top.html %}
       </main>
 
-      <aside id="stats" aria-label="More stats">
+      <aside id="stats" aria-label="More stuff">
         {% include numbers.html %}
         {% include lastfm_lists.html %}
       </aside>

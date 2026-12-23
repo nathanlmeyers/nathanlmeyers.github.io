@@ -1,0 +1,23 @@
+{% comment %}
+  One panel of top artists: the number one under its pixel portrait, then the
+  rest as a plain list. Entries 6-10 carry class "extra", as in the song list.
+{% endcomment %}
+<div class="tile">
+  <p class="tile-label">{{ include.title }}</p>
+  <ol class="artists">
+    {% for artist in include.artists %}
+    <li{% if forloop.index > 5 %} class="extra"{% endif %}>
+      {% if forloop.first %}
+      {% include portrait.html name=artist.name %}
+      <span class="who">
+        <a href="{{ artist.url | escape }}">{{ artist.name | escape }}</a>
+        <span class="plays">{{ artist.playcount }} plays</span>
+      </span>
+      {% else %}
+      <a href="{{ artist.url | escape }}">{{ artist.name | escape }}</a>
+      <span class="plays">{{ artist.playcount }}</span>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ol>
+</div>

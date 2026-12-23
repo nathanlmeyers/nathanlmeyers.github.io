@@ -1,5 +1,5 @@
 /*
-  "more stats": opens the stats panes (dashboard tiles and the full music
+  "more stuff": opens the stats panes (dashboard tiles and the full music
   lists), runs the scheduled next-train tile, and reads out the line chart.
 */
 (function () {
@@ -7,10 +7,10 @@
   var button = document.getElementById('more-stats');
   var panel = document.getElementById('stats');
 
-  // The same button opens the column ("more stats") and closes it ("less stats").
+  // The same button opens the column ("more stuff") and closes it ("less stuff").
   function setOpen(open) {
     body.classList.toggle('two-col', open);
-    button.textContent = open ? 'less stats' : 'more stats';
+    button.textContent = open ? 'less stuff' : 'more stuff';
     button.setAttribute('aria-expanded', String(open));
     if (!open) return train.stop();
     train.start();

@@ -2,7 +2,8 @@
   Top-ten lists for the music pane. Entries 6-10 carry class "extra" and stay
   hidden until that list's "more" button (added by assets/js/more.js) is pressed.
   Above them plays the music video of the top song, or of the highest-ranked song
-  that has one to embed.
+  that has one to embed. The two artist lists sit side by side as panels, each
+  under a pixel portrait of its number one.
 {% endcomment %}
 {% assign lastfm = site.data.lastfm %}
 {% if lastfm %}
@@ -35,27 +36,14 @@
     {% endfor %}
   </ol>
   {% endif %}
-  {% if lastfm.top_artists_3month %}
-  <h3>top artists, last 3 months</h3>
-  <ol>
-    {% for artist in lastfm.top_artists_3month.items %}
-    <li{% if forloop.index > 5 %} class="extra"{% endif %}>
-      <a href="{{ artist.url | escape }}">{{ artist.name | escape }}</a>
-      <span class="plays">{{ artist.playcount }}</span>
-    </li>
-    {% endfor %}
-  </ol>
-  {% endif %}
-  {% if lastfm.top_artists_overall %}
-  <h3>top artists, all time</h3>
-  <ol>
-    {% for artist in lastfm.top_artists_overall.items %}
-    <li{% if forloop.index > 5 %} class="extra"{% endif %}>
-      <a href="{{ artist.url | escape }}">{{ artist.name | escape }}</a>
-      <span class="plays">{{ artist.playcount }}</span>
-    </li>
-    {% endfor %}
-  </ol>
-  {% endif %}
+  <h3>top artists</h3>
+  <div class="artist-panels">
+    {% if lastfm.top_artists_3month %}
+    {% include artist_panel.html title="last 3 months" artists=lastfm.top_artists_3month.items %}
+    {% endif %}
+    {% if lastfm.top_artists_overall %}
+    {% include artist_panel.html title="all time" artists=lastfm.top_artists_overall.items %}
+    {% endif %}
+  </div>
 </section>
 {% endif %}
