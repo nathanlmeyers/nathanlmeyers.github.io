@@ -36,16 +36,10 @@
     {% include bus_speeds.html bus=numbers.bus_speeds %}
     {% endif %}
     {% if numbers.celtics %}
-    <div class="tile">
-      <p class="tile-label">celtics</p>
-      <p class="tile-value">{{ numbers.celtics.record }}</p>
-    </div>
+    {% include team.html key="celtics" team=numbers.celtics %}
     {% endif %}
     {% if numbers.steelers %}
-    <div class="tile">
-      <p class="tile-label">steelers</p>
-      <p class="tile-value">{{ numbers.steelers.record }}</p>
-    </div>
+    {% include team.html key="steelers" team=numbers.steelers %}
     {% endif %}
   </div>
 </section>

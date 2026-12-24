@@ -1,0 +1,7 @@
+{% comment %}
+  One pixel drawing from scripts/update_portraits.py, as an SVG: a square in the
+  commonest tone (none if the drawing has see-through cells) under a path of
+  strokes for each other tone, coloured by the t0-t4 classes in the stylesheet.
+{% endcomment %}
+{% assign size = include.shot.size | default: 32 %}
+<svg class="shot" viewBox="0 0 {{ size }} {{ size }}" shape-rendering="crispEdges" aria-hidden="true" focusable="false">{% if include.shot.base != nil %}<rect class="t{{ include.shot.base }}" width="{{ size }}" height="{{ size }}"/>{% endif %}<g transform="translate(0 .5)">{% for d in include.shot.paths %}{% if d != "" %}<path class="t{{ forloop.index0 }}" d="{{ d }}"/>{% endif %}{% endfor %}</g></svg>

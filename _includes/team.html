@@ -1,0 +1,14 @@
+{% comment %}
+  A team's record beside its pixel logo from _data/logos.json, when it has one.
+  The logo is decoration: the label already names the team.
+{% endcomment %}
+{% assign logo = site.data.logos[include.key] %}
+<div class="tile tile-team">
+  <div>
+    <p class="tile-label">{{ include.key }}</p>
+    <p class="tile-value">{{ include.team.record }}</p>
+  </div>
+  {% if logo %}
+  <span class="logo">{% include pixels.html shot=logo %}</span>
+  {% endif %}
+</div>

@@ -1,13 +1,10 @@
 {% comment %}
-  An artist's pixel portrait from _data/portraits.json (scripts/update_portraits.py):
-  a square in the commonest tone with a path of strokes for each other tone,
-  coloured by the t0-t4 classes in the stylesheet. It links to the photo it was
-  drawn from. An artist without a portrait gets an empty frame of the same size.
+  An artist's pixel portrait from _data/portraits.json, linked to the photo it
+  was drawn from. An artist without a portrait gets an empty frame of the same
+  size.
 {% endcomment %}
 {% assign shot = site.data.portraits[include.name] %}
-{% capture pixels %}
-<svg class="shot" viewBox="0 0 32 32" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect class="t{{ shot.base }}" width="32" height="32"/><g transform="translate(0 .5)">{% for d in shot.paths %}{% if d != "" %}<path class="t{{ forloop.index0 }}" d="{{ d }}"/>{% endif %}{% endfor %}</g></svg>
-{% endcapture %}
+{% capture pixels %}{% include pixels.html shot=shot %}{% endcapture %}
 {% if shot and shot.source != "" %}
 <a class="shot-link" href="{{ shot.source | escape }}" aria-label="{{ include.name | escape }}, source photo">{{ pixels | strip }}</a>
 {% elsif shot %}

@@ -535,9 +535,9 @@ ul li:not(:last-child)::after {
   margin: 0.5rem 0 0;
 }
 
-/* Pixel portraits (_includes/portrait.html): 32x32 cells in five tones, t0 the
-   darkest part of the photo and t4 the lightest. The tones are the page's own
-   inks, so a portrait is drawn dark on light or light on dark with the theme. */
+/* Pixel drawings (_includes/pixels.html): a grid of cells in five tones, t0 the
+   darkest part of the picture and t4 the lightest. The tones are the page's own
+   inks, so a drawing is dark on light or light on dark with the theme. */
 .shot-link {
   display: block;
   aspect-ratio: 1;
@@ -620,6 +620,21 @@ ul li:not(:last-child)::after {
   font-weight: 600;
   line-height: 1.4;
   color: var(--text);
+}
+
+/* A team's record with its pixel logo to the right, or under it in a tile too
+   narrow for both. */
+.tile-team {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 1ch;
+}
+
+.logo {
+  width: 6rem;
+  aspect-ratio: 1;
 }
 
 .tile .trend {
