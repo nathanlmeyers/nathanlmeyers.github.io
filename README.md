@@ -13,7 +13,7 @@ to YouTube search results. Existing direct video links are retained.
 
 The two artist lists are panels side by side, each under a pixel portrait of its
 number one:
-a 32x32 grid in five tones, coloured from the site's palette, so it follows the
+a 64x64 grid in five tones, coloured from the site's palette, so it follows the
 light and dark themes. `scripts/update_portraits.py` draws them into
 `_data/portraits.json` (`pip install -r scripts/requirements.txt` first; no keys).
 It takes the artist's picture from Deezer or the image on their Wikidata entry,
@@ -36,7 +36,10 @@ if that happens. The last successful snapshot stays visible in the meantime.
 - Median 1-bed asking rent: San Francisco from transparentrent.com, Oakland
   (downtown) from the oakland/rent site, each with an arrow when it moved
   against a month earlier. Written to `_data/dashboard.json`.
-- Celtics and Steelers records from ESPN, also in `_data/dashboard.json`.
+- Celtics and Steelers records from ESPN, also in `_data/dashboard.json`, each
+  beside a pixel drawing of the team's logo in the same five tones. The logos
+  are in `_data/logos.json`; `python3 scripts/update_portraits.py --logos`
+  redraws them from ESPN's, which is only needed if a team changes its logo.
 - Next train from 19th St Oakland to Civic Center, computed in the browser by
   `assets/js/more.js` from `assets/data/bart.json`, which is extracted from
   BART's published GTFS timetable. It follows the schedule, not live departures.

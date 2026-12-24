@@ -3,8 +3,9 @@
 
 Usage: update_portraits.py [--refresh]
        update_portraits.py --artist NAME --image URL_OR_FILE
+       update_portraits.py --logos
 
-Each portrait is a 32x32 grid in five tones, written to _data/portraits.json as
+Each portrait is a 64x64 grid in five tones, written to _data/portraits.json as
 SVG path data; the site colours the tones from its own palette. Portraits are
 made once: a run only draws a number one that has none yet (or every one with
 --refresh) and drops artists who are no longer number one.
@@ -16,6 +17,10 @@ first photo found. Neither source needs a key.
 
 --artist with --image draws one portrait from a photo you choose, for when the
 automatic one is wrong. A portrait set this way survives --refresh.
+
+--logos draws the logo of each team on the dashboard the same way, on a 48x48
+grid, into _data/logos.json. The logos come from ESPN, like the records. They
+do not change with the lists, so this is run by hand.
 
 Needs Pillow, numpy and OpenCV (scripts/requirements.txt).
 """
@@ -35,9 +40,12 @@ import cv2
 import numpy as np
 from PIL import Image, ImageOps
 
+from update_dashboard import ESPN_TEAM_API, TEAMS
+
 HERE = os.path.dirname(__file__)
 LISTS_FILE = os.path.join(HERE, "..", "_data", "lastfm.json")
 DATA_FILE = os.path.join(HERE, "..", "_data", "portraits.json")
+LOGOS_FILE = os.path.join(HERE, "..", "_data", "logos.json")
 # YuNet, from github.com/opencv/opencv_zoo (MIT licence).
 FACE_MODEL = os.path.join(HERE, "face_detection_yunet_2023mar.onnx")
 DEEZER_API = "https://api.deezer.com/search/artist"
@@ -45,8 +53,10 @@ WIKIDATA_API = "https://www.wikidata.org/w/api.php"
 COMMONS = "https://commons.wikimedia.org/wiki/"
 USER_AGENT = "lastfm-site-updater/1.0"
 
-GRID = 32  # cells per side
+GRID = 64  # cells per side of a portrait
+LOGO_GRID = 48  # and of a logo, which is shown smaller
 TONES = 5  # darkest to lightest
+CLEAR = -1  # a cell the image leaves see-through
 HEAD = 2.0  # crop side, in face widths
 # A Wikidata entry counts as the artist only if its description says so.
 MUSICAL = re.compile(
@@ -88,6 +98,8 @@ def wikidata_photo(name):
             {"action": "wbsearchentities", "search": name, "language": "en", "format": "json", "limit": 5},
         )
     )
+    if "error" in found:
+        raise LookupError(found["error"].get("info", "Wikidata error"))
     for hit in found.get("search", []):
         if not MUSICAL.search(hit.get("description") or ""):
             continue
@@ -102,9 +114,13 @@ def wikidata_photo(name):
     return None
 
 
-def open_photo(source):
+def open_image(source):
     data = fetch(source) if source.startswith("https://") else open(source, "rb").read()
-    return Image.open(io.BytesIO(data)).convert("RGB")
+    return Image.open(io.BytesIO(data))
+
+
+def open_photo(source):
+    return open_image(source).convert("RGB")
 
 
 def find_face(photo):
@@ -148,26 +164,66 @@ def pixelate(photo):
     return np.digitize(cells, cuts)
 
 
+def pixelate_logo(logo):
+    """The logo as a LOGO_GRID x LOGO_GRID array of tones, CLEAR outside it."""
+    logo = logo.convert("RGBA")
+    logo = logo.crop(logo.getchannel("A").getbbox())
+    side = max(logo.size)
+    square = Image.new("RGBA", (side, side))
+    square.paste(logo, ((side - logo.width) // 2, (side - logo.height) // 2))
+    alpha = np.asarray(square.getchannel("A"), dtype=float) / 255
+    grey = np.asarray(square.convert("RGB").convert("L"), dtype=float)
+
+    def shrink(values):
+        cells = Image.fromarray(values.astype(np.float32)).resize((LOGO_GRID, LOGO_GRID), Image.BOX)
+        return np.asarray(cells, dtype=float)
+
+    # Averaged by how solid each pixel is, so a clear one adds no colour.
+    cover = shrink(alpha)
+    cells = shrink(grey * alpha) / np.maximum(cover, 1e-6)
+    # A logo is flat colours, so even steps of brightness: each colour keeps
+    # its own tone whatever share of the logo it covers.
+    tones = np.digitize(cells, 256 * np.arange(1, TONES) / TONES)
+    tones[cover < 0.5] = CLEAR
+    return tones
+
+
 def svg_paths(tones):
     """(base, paths): the commonest tone, to paint the whole square with, and a
-    path per tone of one-cell-high strokes for the rest (empty for the base)."""
-    base = int(np.bincount(tones.ravel(), minlength=TONES).argmax())
+    path per tone of one-cell-high strokes for the rest (empty for the base).
+    With CLEAR cells there is no base (None) and every tone gets its strokes."""
+    if (tones == CLEAR).any():
+        base = None
+    else:
+        base = int(np.bincount(tones.ravel(), minlength=TONES).argmax())
     paths = [""] * TONES
     for y, row in enumerate(tones):
         x = 0
-        while x < GRID:
+        while x < len(row):
             end = x
-            while end < GRID and row[end] == row[x]:
+            while end < len(row) and row[end] == row[x]:
                 end += 1
-            if row[x] != base:
+            if row[x] not in (base, CLEAR):
                 paths[row[x]] += f"M{x} {y}h{end - x}"
             x = end
     return base, paths
 
 
+def entry(tones, credit):
+    base, paths = svg_paths(tones)
+    return {"source": credit, "size": len(tones), "base": base, "paths": paths}
+
+
 def draw(photo, credit):
-    base, paths = svg_paths(pixelate(photo))
-    return {"source": credit, "base": base, "paths": paths}
+    return entry(pixelate(photo), credit)
+
+
+def team_logo(sport, team):
+    """The logo of a team as ESPN's team page shows it."""
+    data = json.loads(fetch(ESPN_TEAM_API.format(sport=sport, team=team)))["team"]
+    logos = data["logos"]
+    logo = next((item for item in logos if "default" in item.get("rel", [])), logos[0])
+    return entry(pixelate_logo(open_image(logo["href"])), logo["href"])
 
 
 def portrait(name):
@@ -194,9 +250,16 @@ def main():
     parser.add_argument("--refresh", action="store_true", help="redraw every automatic portrait")
     parser.add_argument("--artist", help="draw only this artist, from --image")
     parser.add_argument("--image", help="photo to use for --artist: an https URL or a file")
+    parser.add_argument("--logos", action="store_true", help="draw the team logos instead")
     args = parser.parse_args()
     if bool(args.artist) != bool(args.image):
         parser.error("--artist and --image go together")
+
+    if args.logos:
+        logos = {key: team_logo(sport, team) for key, (sport, team) in TEAMS.items()}
+        write(LOGOS_FILE, logos)
+        print("logos: " + ", ".join(sorted(logos)))
+        return
 
     try:
         with open(DATA_FILE) as f:
@@ -218,18 +281,22 @@ def main():
             for key, section in lists.items()
             if key.startswith("top_artists") and section["items"]
         }
-        portraits = {name: entry for name, entry in portraits.items() if name in names}
+        portraits = {name: kept for name, kept in portraits.items() if name in names}
         for name in sorted(names):
             if name in portraits and not (args.refresh and not portraits[name].get("manual")):
                 continue
-            entry = portrait(name)
-            if entry:
-                portraits[name] = entry
-            print(f"{name}: {entry['source'] if entry else 'no photo found'}")
+            drawn = portrait(name)
+            if drawn:
+                portraits[name] = drawn
+            print(f"{name}: {drawn['source'] if drawn else 'no photo found'}")
             time.sleep(1)  # stay well inside the sources' rate limits
 
-    with open(DATA_FILE, "w") as f:
-        json.dump(portraits, f, indent=1, ensure_ascii=False, sort_keys=True)
+    write(DATA_FILE, portraits)
+
+
+def write(path, data):
+    with open(path, "w") as f:
+        json.dump(data, f, indent=1, ensure_ascii=False, sort_keys=True)
         f.write("\n")
 
 
