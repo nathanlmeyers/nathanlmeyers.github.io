@@ -1,11 +1,11 @@
 {
   "rent_sf": {
-    "median": 4675,
-    "display": "$4,675",
-    "as_of": "2026-12-24",
+    "median": 4695,
+    "display": "$4,695",
+    "as_of": "2026-12-25",
     "trend": "up",
-    "previous": 4639,
-    "previous_as_of": "2026-11-24"
+    "previous": 4655,
+    "previous_as_of": "2026-11-25"
   },
   "rent_oakland": {
     "median": 2925,
