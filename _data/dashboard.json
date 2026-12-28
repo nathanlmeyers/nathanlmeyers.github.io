@@ -1,11 +1,11 @@
 {
   "rent_sf": {
-    "median": 4699,
-    "display": "$4,699",
-    "as_of": "2026-12-27",
+    "median": 4700,
+    "display": "$4,700",
+    "as_of": "2026-12-28",
     "trend": "up",
-    "previous": 4655,
-    "previous_as_of": "2026-11-27"
+    "previous": 4601,
+    "previous_as_of": "2026-11-28"
   },
   "rent_oakland": {
     "median": 2925,
@@ -23,9 +23,9 @@
   },
   "steelers": {
     "name": "Pittsburgh Steelers",
-    "record": "8-5-1",
+    "record": "8-6-1",
     "standing": "",
-    "as_of": "2026-12-22"
+    "as_of": "2026-12-28"
   },
   "bikeways_oakland": {
     "as_of": "jun 2026",
