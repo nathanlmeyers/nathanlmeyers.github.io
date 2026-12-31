@@ -1,11 +1,11 @@
 {
   "rent_sf": {
-    "median": 4750,
-    "display": "$4,750",
-    "as_of": "2026-12-30",
+    "median": 4764,
+    "display": "$4,764",
+    "as_of": "2026-12-31",
     "trend": "up",
-    "previous": 4646,
-    "previous_as_of": "2026-11-30"
+    "previous": 4627,
+    "previous_as_of": "2026-12-01"
   },
   "rent_oakland": {
     "median": 2916,
@@ -17,9 +17,9 @@
   },
   "celtics": {
     "name": "Boston Celtics",
-    "record": "24-8",
+    "record": "25-8",
     "standing": "",
-    "as_of": "2026-12-29"
+    "as_of": "2026-12-31"
   },
   "steelers": {
     "name": "Pittsburgh Steelers",
