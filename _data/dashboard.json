@@ -1,11 +1,11 @@
 {
   "rent_sf": {
-    "median": 4764,
-    "display": "$4,764",
-    "as_of": "2026-12-31",
+    "median": 4735,
+    "display": "$4,735",
+    "as_of": "2027-01-01",
     "trend": "up",
-    "previous": 4627,
-    "previous_as_of": "2026-12-01"
+    "previous": 4610,
+    "previous_as_of": "2026-12-02"
   },
   "rent_oakland": {
     "median": 2916,
@@ -29,7 +29,7 @@
   },
   "bikeways_oakland": {
     "as_of": "jun 2026",
-    "checked": "2026-12-22",
+    "checked": "2027-01-01",
     "series": [
       {
         "year": 2011,
@@ -99,7 +99,7 @@
   },
   "bikeways_sf": {
     "as_of": "dec 2026",
-    "checked": "2026-12-22",
+    "checked": "2027-01-01",
     "series": [
       {
         "year": 2011,
@@ -169,7 +169,7 @@
   },
   "bus_speeds": {
     "as_of": "oct 2026",
-    "checked": "2026-12-22",
+    "checked": "2027-01-01",
     "through": "oct",
     "years": [
       2002,
